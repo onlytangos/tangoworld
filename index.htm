@@ -2,6 +2,7 @@
 <!-- index.htm — tangoinfo: la app (mundo, eventos y personas) (doc.htm) -->
 <html lang='es'>
 <head>
+<!-- favicon en svg (2026-11-27, el usuario: "favicon con svg", "para todas las app y con todas las paginas que abren desde panal") --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffd500'/><text x='8' y='13' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23000'>W</text></svg>">
 <meta charset='UTF-8'>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TW</title>
@@ -984,7 +985,7 @@ function cuentaCol(col,col1,v1){
 	return m;
 }
 
-const tipoRol = f => { const t=String(f[CAMPO.tipo]).trim(), r=String(f[CAMPO.roles]||'-');
+const tipoRol = f => { const t=String(f[CAMPO.tipo]).trim(), r=rolesTexto(f);
 	return t=='person' ? r : t in TIPOS_PERSONA ? [t, ...r.split(',').filter(x => x && x!='-')].join(',') : f[CAMPO.tipo]; };
 
 // la fila, en el área, el país y la ciudad elegidos (los contadores de los selectores)

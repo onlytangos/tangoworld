@@ -14,9 +14,49 @@ const VARIOS=['lat','lon','dir','ngh','loc','lid','org','oid','ar1','ai1','ar2',
 const LISTAS=['org','oid','www','vid','ins','tel','wec','kak','ema','prv','txt'];
 // (cada vez un objeto nuevo, que se puede cambiar; el texto se analiza una vez, _VARIOS: como leeVarios de import/campos.py.
 // tangoglobe lo pide unas 25 veces por fila; 2026-11-10)
+// varios en los json (2026-11-25: la fecha en json): un objeto {nom: valor o [valores]}; la fecha y ext, un objeto dentro (fecha, ext) con f1, f2
+// ("AAAAMMDD#HHMM"), pr (N, W, M o Q) y vr (los días, 0 domingo; de M, tras un punto, las semanas, u la última): config/config.py. Aquí, al
+// texto de siempre (como aTexto y fechaDeJson de ti2), y lo demás de la web no cambia
+const MESES_EVT=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], SIEMPRE_LLAVES=['prv'], DE_OBJETO={fecha:'fec', ext:'ext'};
+function fechaDeJson(d){
+  const g=k => String(d[k] ?? '-');
+  if (g('f1').trim()=='!'){return '!'}
+  const [fecha1, h1='-']=g('f1').split('#'), [fecha2, h2='-']=g('f2').split('#'), pr=g('pr'), vr=g('vr');
+  const hora=h1=='-' ? '' : h1+(h2=='-' ? '' : '-'+h2);
+  if (pr=='N'){
+    const m=Number(fecha1.slice(4,6)), anio=fecha1.slice(0,4), d1=Number(fecha1.slice(6,8)), d2=Number(fecha2.slice(6,8));
+    return `EVT.${m-1}.${MESES_EVT[m-1]}.${fecha1.endsWith('00') ? '?' : (fecha2==fecha1 ? d1 : d1+'-'+d2)}.${anio}`;
+  }
+  if (pr=='W'){return vr=='0123456' ? `REG.D.${hora}` : `REG.W.${vr=='-' ? '?' : vr.split('').join('-')}.${hora}`}
+  if (pr=='M'){
+    const [dia, sem='-']=vr.split('.');
+    return `REG.M.${dia}.${sem=='-' ? '?' : sem.split('').map(c => c=='u' ? 'L' : c).join('-')}.${hora}`;
+  }
+  return pr=='Q' ? `REG.Q.${vr}.${hora}.${fecha1}` : '';
+}
+// roles: en los json, una lista ([] sin roles); el texto de siempre ("art,org"; sin roles, "-"), como lo leía la web
+const rolesTexto = f => { const v=f[CAMPO.roles]; return Array.isArray(v) ? (v.join(',') || '-') : String(v || '-'); };
+const _TEXTO=new WeakMap();
+function variosTexto(o){
+  let t=_TEXTO.get(o);
+  if (t!==undefined){return t}
+  const out=[];
+  for (const [nom0, val0] of Object.entries(o)){
+    const fecha=DE_OBJETO[nom0] && val0 && typeof val0=='object' && !Array.isArray(val0);
+    const nom=fecha ? DE_OBJETO[nom0] : nom0, val=fecha ? fechaDeJson(val0) : val0;
+    const vals=Array.isArray(val) ? val : [val];
+    if (nom=='?'){out.push(...vals)}
+    else if (vals.length>1 || (LISTAS.includes(nom) && SIEMPRE_LLAVES.includes(nom))){out.push(`${nom}:{${vals.join('¬')}}`)}
+    else if (vals.length){out.push(`${nom}:${vals[0]}`)}
+  }
+  t=out.join('#') || '-';
+  _TEXTO.set(o, t);
+  return t;
+}
 const _VARIOS=new Map();
 function leeVarios(fila){
-  const t=String(fila[CAMPO.varios]||'');
+  const v=fila[CAMPO.varios];
+  const t=v && typeof v=='object' ? variosTexto(v) : String(v||'');
   let p=_VARIOS.get(t);
   if (!p){
     const d={};
