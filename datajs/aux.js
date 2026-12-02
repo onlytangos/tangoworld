@@ -166,12 +166,13 @@ const AGENDAS_WEB=/^https?:\/\/(www\.)?(agendadeltango\.com|canarytango\.com|hoy
 function esAgendaWeb(u){ return AGENDAS_WEB.test(String(u||'')); }
 
 // ═══════════════ UTILIDADES DE LAS PÁGINAS ═══════════════
-// (app.tw/index.htm, app.tg/index.htm y cmd.review/admin.htm)
+// (app.tw/run.htm, app.tg/run.htm y cmd.review/admin.htm)
 
 // true si el tipo (campo 4) es de un evento, venue, milonga, academy o list (su primera
 // palabra); si no, es una persona. Única regla para distinguirlos en las
 // páginas (en Python: esTipoEvento de import/pagefb.py). list: fuente de
-// información; las mundiales tienen área 'World', país 'world' y ciudad '*world'
+// información; las mundiales tienen área 'World', país '*world' y ciudad '*world' («*»: no aplica; las de un área, '*europe' en
+// los dos; las de un país, su país y ciudad '*spain')
 function esEvento(tipo){
   return ['event','venue','milonga','practica','academy','list'].includes(String(tipo).trim().split(' ')[0]);
 }
@@ -193,6 +194,9 @@ const personasTango = () => datosTango().personas;
 const esPrivado = () => typeof privatetango != 'undefined';
 // el día del join (var privatetangoFecha o publictangoFecha): '' si no lo trae
 const fechaTango = () => typeof privatetangoFecha != 'undefined' ? privatetangoFecha : typeof publictangoFecha != 'undefined' ? publictangoFecha : '';
+// la densidad de los datos primarios del join (var privatetangoDensidad o publictangoDensidad, la pone ti3/salida.py: {densidad: %,
+// tipos: {tipo: %}}): null si no la trae
+const densidadTango = () => typeof privatetangoDensidad != 'undefined' ? privatetangoDensidad : typeof publictangoDensidad != 'undefined' ? publictangoDensidad : null;
 
 // id del registro (campo id: 8 letras al azar, fijo; lo pone el join, como esId de
 // import/comun.py); '' si la fila no lo tiene
