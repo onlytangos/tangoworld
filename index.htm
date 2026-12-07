@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- index.htm — tangoinfo: la app (mundo, eventos y personas) (doc.htm) -->
+<!-- run.htm (hasta 2026-12-02, index.htm) — tangoinfo: la app (mundo, eventos y personas) (doc.htm) -->
 <html lang='es'>
 <head>
 <!-- favicon en svg (2026-11-27, el usuario: "favicon con svg", "para todas las app y con todas las paginas que abren desde panal") --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffd500'/><text x='8' y='13' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23000'>W</text></svg>">
@@ -19,13 +19,20 @@ select, input, table {
 .azul{
    color: blue;
 }
+/* el alto de una fila del menú: el del buscador y el de cada fila del sumario (2026-11-30, el usuario: «alto de la fila como search») */
+:root{
+    --alto-fila: 28px;
+}
 #sumario{
     text-align: left;
-    vertical-align: baseline;
 }
-#sumario span {
-    position: relative;
-    top: 2px;
+/* el sumario, con logos y no textos (2026-11-30): 📊 el total, 🎯 la densidad; cada uno en su fila */
+#sumario .fila{
+    display: flex;
+    align-items: center;
+    height: var(--alto-fila);
+    font-size: 14px;
+    white-space: nowrap;
 }
 .cTabla {
     width:90%;
@@ -164,6 +171,7 @@ a:link,a:visited,a:focus,a:active{
 }
 #buscador{
 	width: 100%;
+	height: var(--alto-fila);
 	box-sizing: border-box;
 	margin: 0px 0px 10px 0px;
 	padding: 4px;
@@ -292,6 +300,14 @@ li.anual .dondeAnual{
 	}
 	#titulo2 br, #sumario br{
 		display: none;
+	}
+	/* en el móvil, el total y la densidad en la línea del título: «📊 7270 · 🎯 86.5 %» */
+	#sumario .fila{
+		display: inline;
+		height: auto;
+	}
+	#sumario .fila + .fila::before{
+		content: ' · ';
 	}
 	#titulo2 small{
 		margin: 0px 10px 0px 6px;
@@ -443,7 +459,7 @@ function muestraInfo(){
 		d=document.createElement('dialog');
 		d.id='kk';
 		d.innerHTML='<button id="kkCerrar" title="close">&times;</button>'+
-			'<iframe id="kkTexto" src="atribucionkk.htm?tema=claro&v='+(esPrivado() ? 'private version' : 'public version')+'" title="KoKoTango"></iframe>'+
+			'<iframe id="kkTexto" src="atkk.htm?tema=claro&v='+(esPrivado() ? 'private version' : 'public version')+'" title="KoKoTango"></iframe>'+
 			'<p><a id="aTg" href="#" target="_blank" rel="noopener">goto tangoglobe</a></p>';
 		document.body.appendChild(d);
 		d.querySelector('#kkCerrar').onclick=() => d.close();
@@ -489,7 +505,7 @@ function urlGlobe(){
 	}
 	if (rol){ q.set('r',rol); }
 	const busca='?'+q.toString().replace(/%2C/g,',').replace(/%7C/g,'|');
-	return URL_TG ? URL_TG+busca : new URL('../app.tg/index.htm',location.href).href+busca;
+	return URL_TG ? URL_TG+busca : new URL('../app.tg/run.htm',location.href).href+busca;
 }
 
 function eligeDatos(){
@@ -1542,7 +1558,11 @@ function render(s0,s1,s2,s3,s4,s5){
 		contadorL1=renderCountries(s0,s1,s2,s3,s4);
 	}
 	const sumario=document.getElementById('sumario');
-	sumario.innerHTML='&#128202;<span>'+' total : '+contadorL1+'</span><br/><br/>';
+	// con logos, no textos: 📊 el total; 🎯 la densidad de los datos primarios (la de todo el join, no la del filtro; por tipo, en el title)
+	const d=densidadTango();
+	const dens=d ? ' <span class="fila" title="'+esc('density: '+Object.entries(d.tipos).map(([t,v])=>t+' '+v+' %').join(', '))+'">'+
+		'&#127919;&nbsp;'+d.densidad+'&nbsp;%</span>' : '';
+	sumario.innerHTML='<span class="fila" title="total">&#128202;&nbsp;'+contadorL1+'</span>'+dens;
 }
 
 window.onload=async()=>{ if (await descifra(t => document.body.textContent=t)) inicio(); };
