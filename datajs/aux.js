@@ -166,7 +166,7 @@ const AGENDAS_WEB=/^https?:\/\/(www\.)?(agendadeltango\.com|canarytango\.com|hoy
 function esAgendaWeb(u){ return AGENDAS_WEB.test(String(u||'')); }
 
 // ═══════════════ UTILIDADES DE LAS PÁGINAS ═══════════════
-// (app.tw/run.htm, app.tg/run.htm y cmd.review/admin.htm)
+// (app.tw/index.htm, app.tg/index.htm y cmd.review/admin.htm)
 
 // true si el tipo (campo 4) es de un evento, venue, milonga, academy o list (su primera
 // palabra); si no, es una persona. Única regla para distinguirlos en las
