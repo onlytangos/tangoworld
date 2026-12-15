@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- index.htm (del 2026-12-02 al 12, run.htm) — tangoinfo: la app (mundo, eventos y personas) (doc.htm) -->
+
 <html lang='es'>
 <head>
-<!-- favicon en svg (2026-11-27, el usuario: "favicon con svg", "para todas las app y con todas las paginas que abren desde panal") --><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffd500'/><text x='8' y='13' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23000'>W</text></svg>">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ffd500'/><text x='8' y='13' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='bold' text-anchor='middle' fill='%23000'>W</text></svg>">
 <meta charset='UTF-8'>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TW</title>
@@ -19,14 +19,14 @@ select, input, table {
 .azul{
    color: blue;
 }
-/* el alto de una fila del menú: el del buscador y el de cada fila del sumario (2026-11-30, el usuario: «alto de la fila como search») */
+
 :root{
     --alto-fila: 28px;
 }
 #sumario{
     text-align: left;
 }
-/* el sumario, con logos y no textos (2026-11-30): 📊 el total, 🎯 la densidad; cada uno en su fila */
+
 #sumario .fila{
     display: flex;
     align-items: center;
@@ -191,7 +191,7 @@ a:link,a:visited,a:focus,a:active{
 	font-size: 12px;
 	color: #666;
 }
-/* by reg day: tabla compacta de 4 columnas (hora, frecuencia, nombre, venue; sin frecuencia si todas son weekly), una cabecera por día */
+
 table.regDia{
 	border-collapse: collapse;
 	font-size: 12px;
@@ -224,8 +224,7 @@ table.regDia td.gris{
 	float: none;
 	margin: 0px 0px 8px 0px;
 }
-/* vista anual (también fuera del móvil): una línea por evento; si no cabe en el ancho del listado,
-   el nombre se recorta con ... */
+
 li.anual{
 	display: flex;
 	align-items: baseline;
@@ -245,7 +244,7 @@ li.anual .nombreAnual, li.anual .dondeAnual{
 	text-overflow: ellipsis;
 }
 li.anual .nombreAnual{
-	flex: 0 10 auto;   /* se recorta antes el nombre que la ciudad */
+	flex: 0 10 auto;
 }
 li.anual .dondeAnual{
 	flex: 0 1 auto;
@@ -255,7 +254,7 @@ li.anual .dondeAnual{
 	font-size:12px;
 	margin: 0px 0px 0px 130px;
 }
-/* fuera del móvil, la vista anual sin sangrado: las líneas empiezan junto al panel */
+
 @media (min-width: 601px) {
 	#resultados.anualUl{
 		margin-left: 168px;
@@ -267,7 +266,7 @@ li.anual .dondeAnual{
 }
 
 @media (max-width: 600px) {
-	/* los selectores pasan arriba y se quedan fijos al bajar por la lista */
+
 	#fijo{
 		position: sticky;
 		top: 0px;
@@ -288,7 +287,7 @@ li.anual .dondeAnual{
 		display: block;
 		width: 100%;
 	}
-	/* by KoKoTango, la versión, el total y el update en una sola línea */
+
 	#titulo2, #sumario, #update{
 		display: inline;
 		font-size: 14px;
@@ -301,7 +300,7 @@ li.anual .dondeAnual{
 	#titulo2 br, #sumario br{
 		display: none;
 	}
-	/* en el móvil, el total y la densidad en la línea del título: «📊 7270 · 🎯 86.5 %» */
+
 	#sumario .fila{
 		display: inline;
 		height: auto;
@@ -316,7 +315,7 @@ li.anual .dondeAnual{
 		clear: both;
 		margin-top: 8px;
 	}
-	/* el listado pegado a la izquierda: sin el sangrado del ul */
+
 	#resultados{
 		margin: 12px 0px 0px 0px;
 		padding-left: 0px;
@@ -338,7 +337,7 @@ li.anual .dondeAnual{
 		padding-left: 1px;
 	}
 }
-/* el popup de KoKoTango (como el de KK de tangoglobe): al pulsar by KoKoTango */
+
 #kk{
 	border: 1px solid #ccc;
 	border-radius: 8px;
@@ -363,7 +362,7 @@ li.anual .dondeAnual{
 #kk li{
 	margin: 4px 0px;
 }
-/* el botón de cerrar, el del detalle de tangoglobe: un círculo con la x */
+
 #kkCerrar{
 	position: absolute;
 	top: 6px;
@@ -392,10 +391,8 @@ li.anual .dondeAnual{
 <script src='datajs/aux.js'></script>
 <script id='fuente1' src='datajs/datos.cifrados.js'></script>
 
-<script>
-
-const meses=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-const opcionesVistas=['countries','annual','regular','regday'];   // la primera, la de por defecto
+<script>const meses=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const opcionesVistas=['countries','annual','regular','regday'];
 const opcionesFav=['fav','fav2'];
 
 const fsel0='> all area';
@@ -437,8 +434,6 @@ function readParam(){
 	}
 }
 
-// los mismos parámetros que tangoglobe (app.tg, urlRuta): a= área, b= tipo, pa= país, ci= país|ciudad, f= 2026-12 (el mes),
-// r= un rol de people; los propios (area, pais, ciudad, tipo, fecha) mandan. Sin equivalente aquí: lu, w, id, c, d
 const TIPO_GLOBE={lis:'list',aca:'academy',evt:'*',sem:'event seminar',mil:'milonga',pra:'practica',peo:'!'};
 function deParametrosGlobe(q){
 	const pon=(clave,valor) => { if (valor && parametros[clave]==undefined){ parametros[clave]=valor; } };
@@ -452,7 +447,6 @@ function deParametrosGlobe(q){
 	if (mes>=1 && mes<=12){ pon('fecha',meses[mes-1]); }
 }
 
-// el popup de KoKoTango, como el de KK de tangoglobe; abajo, go to tangoglobe con lo elegido aquí (urlGlobe)
 function muestraInfo(){
 	let d=document.getElementById('kk');
 	if (!d){
@@ -472,8 +466,6 @@ function muestraInfo(){
 	return false;
 }
 
-// la url de tangoglobe con lo elegido aquí, en sus parámetros (los de urlRuta de app.tg): a, pa o ci, b (y r), f;
-// publicada, el Worker (/w, run.sh escribe URL_TG): sin la clave a la vista; en local, app.tg
 const URL_TG='https://tangoinfo-eventos.55tgb.workers.dev/w';
 function bGlobe(tipo,vista){
 	if (vista=='regular' || vista=='regday'){ return ['mil',''] }
@@ -499,7 +491,7 @@ function urlGlobe(){
 	}
 	else if (pais){ q.set('pa',pais); }
 	const m=meses.indexOf(mes);
-	if (m>=0 && b!='mil'){   // el mes de los doce siguientes de tangoglobe: los ya pasados, del año que viene
+	if (m>=0 && b!='mil'){
 		const hoy=new Date();
 		q.set('f',(hoy.getFullYear()+(m<hoy.getMonth() ? 1 : 0))+'-'+(m+1));
 	}
@@ -541,7 +533,7 @@ function montaMenu(){
 	fijo.appendChild(div('titulo1',titulo1));
 	fijo.appendChild(div('titulo2',titulo2+'<br/><br/>'));
 	fijo.appendChild(div('sumario'));
-	// la fecha de los datos: en el móvil, en la línea del total (update: no cabe, upd)
+
 	if (fechaTango()){
 		fijo.appendChild(div('update',(esMovil() ? 'upd ' : 'update: ')+esc(fechaTango())));
 	}
@@ -565,7 +557,7 @@ function inicio(){
 	cargaFavoritos();
 	renderGo();
 	borraParametros();
-	// la línea responsive: al pasar de móvil a no móvil (o al revés) se repinta con su formato
+
 	const mq=window.matchMedia('(max-width: 600px)');
 	const alCambiarAncho=()=>{
 		const u=document.getElementById('update');
@@ -661,7 +653,6 @@ function estadoFav(nombre,ciudad){
 
 const FAV2=['home','go'];
 
-// un evento o una milonga de un día (fecha EVT, rol iti; 2026-10-31: fuera milonga+)
 function esDeUnDia(item){
 	return String(item.tipo).startsWith('event') || String(item.fechas).startsWith('EVT');
 }
@@ -724,7 +715,7 @@ function icon(nombre,size){
 
 const RE_URL=/(?:https?:\/\/|www\.)[^\s|#]+|(?<![@\w.\/-])[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|kr|es|fr|it|de|tw|jp|cn|be|io|me|tv|info|ar|uy|ly)(?:\/[^\s|#]*)?(?![\w@.-])/gi;
 function conHttp(u){ return /^https?:\/\//i.test(u) ? u : 'https://'+u; }
-const RE_IMG=/^img\/[^\s|#]+$/;   // imágenes publicadas con ruta relativa (las tablas de resbeto)
+const RE_IMG=/^img\/[^\s|#]+$/;
 function urlsDe(subcampos,excluir){
 	const vistas=new Set([excluir ? claveUrl(excluir) : '']), res=[];
 	for (const x of subcampos) if (RE_IMG.test(String(x).trim()) && !vistas.has(String(x).trim())){ vistas.add(String(x).trim()); res.push(String(x).trim()); }
@@ -737,7 +728,7 @@ function urlsDe(subcampos,excluir){
 function sinUrls(t){
 	return String(t).replace(RE_URL,' ').replace(/\s+/g,' ').replace(/^[\s,;|\/:-]+|[\s,;|\/:-]+$/g,'');
 }
-// rutas relativas de los datos (img/... : las tablas de resbeto) desde la raíz de tangoinfo; run.sh deja RAIZ en ''
+
 const RAIZ = '';
 const deRaiz = u => /^img\//.test(String(u)) ? RAIZ + u : u;
 function iconoUrl(u,vid){
@@ -783,7 +774,7 @@ function get3(a){
 
 function addTiposEvento(select,cuentas,conPrefijo){
 	claves(cuentas).forEach(x => {
-		if (x=='event' || x=='list' || x=='academy' || !esEvento(x)){return}   // list y academy: aparte (tiposMundo)
+		if (x=='event' || x=='list' || x=='academy' || !esEvento(x)){return}
 		let y=x.replace('event ','').trim();
 		if (y=='championship'){y='champion'}
 		createOpt(select,x,conPrefijo?get3(y)+'.'+y:y,cuentas.get(x)||0);
@@ -816,7 +807,7 @@ function tiposMundo(select){
 	const grupo=label => { const g=document.createElement('optgroup'); g.label=label; select.appendChild(g); return g; };
 	const gEv=grupo('events');
 	createOpt(gEv,'list','list',sumaCuenta(cuentas,'list'));
-	createOpt(gEv,'academy','academy',sumaCuenta(cuentas,'academy'));   // sin fecha, como list: no cuenta en events
+	createOpt(gEv,'academy','academy',sumaCuenta(cuentas,'academy'));
 	createOpt(gEv,'*','events',cuentaFilasTipo('*'));
 	createOpt(gEv,'event','event*',sumaCuenta(cuentas,'event'));
 	addTiposEvento(gEv,cuentas,true);
@@ -874,7 +865,7 @@ function crearBuscador(fijo){
 	inp.id='buscador';
 	inp.type='search';
 	inp.placeholder='buscar...';
-	let espera;      // (al dejar de teclear: cada letra rehacía los selectores y toda la lista)
+	let espera;
 	inp.addEventListener('input',() => {clearTimeout(espera); espera=setTimeout(aplicarBusqueda,150)});
 	inp.addEventListener('keydown',function(e){
 		if (e.key=='Enter'){
@@ -973,7 +964,7 @@ function prefijoVista(){
 }
 
 const NOMBRE_ROL={'-':'sin rol', ...Object.fromEntries(Object.keys(ROLES).map(r => [r,ROLES[r].nombre]))};
-// group, shop y hostel (tipos de people) cuentan como un rol más: el público, en peoplePublic
+
 function sufijoRol(r){ const n=NOMBRE_ROL[r]; return n ? ' '+n : ''; }
 
 const rolesPublicos=[...Object.keys(ROLES).filter(r => ROLES[r].publico), ...Object.keys(TIPOS_PERSONA).filter(t => TIPOS_PERSONA[t].publico)];
@@ -1004,7 +995,6 @@ function cuentaCol(col,col1,v1){
 const tipoRol = f => { const t=String(f[CAMPO.tipo]).trim(), r=rolesTexto(f);
 	return t=='person' ? r : t in TIPOS_PERSONA ? [t, ...r.split(',').filter(x => x && x!='-')].join(',') : f[CAMPO.tipo]; };
 
-// la fila, en el área, el país y la ciudad elegidos (los contadores de los selectores)
 function enLugarElegido(d){
 	const v=n => document.getElementById('selector'+n).value;
 	const en=(n,col) => v(n)=='all' || v(n)=='' || d[col]==v(n);
@@ -1104,7 +1094,7 @@ function change3(e){ if (app!='people'){crearSelDates()} change4(e); }
 function change4(e){ renderGo(); }
 
 function setSel(){
-	const antes=document.getElementById('selector3').value;     // (?tipo=, b= y go to tangoworld: crearSelType lo vaciaba)
+	const antes=document.getElementById('selector3').value;
 	crearSelType();
 	if (antes){ cambiarValorSelector('selector3',antes); }
 	const sel5=document.getElementById('selector5');
@@ -1133,7 +1123,7 @@ function setSel(){
 function change5(e){
 	const s5=document.getElementById('selector5').value;
 	if (opcionesFav.includes(s5)){ window.location.search='?vista=annual&'+s5+'&area=Asia'; return }
-	delete parametros.fav; delete parametros.fav2;     // (otra vista: "mi agenda" ya no filtra)
+	delete parametros.fav; delete parametros.fav2;
 	const s0=document.getElementById('selector0').value;
 	const s1=document.getElementById('selector1').value;
 	const s2=document.getElementById('selector2').value;
@@ -1165,7 +1155,7 @@ function filtra(cadena1,cadena2){
 		if (cadena1[0]=='+'){ return hay ? 1 : -1; }
 		return (!hay && !esEvento(cadena2)) ? 1 : -1;
 	}
-	// (por elementos: el rol art no es "event party", ni mil es milonga; "event" sí son todos los event ...)
+
 	const tipos=String(cadena2).split(',').map(t => t.trim());
 	return cadena1.split(',').some(x => tipos.some(t => t==x || t.split(' ')[0]==x)) ? 1 : -1;
 }
@@ -1207,14 +1197,13 @@ function cierraCabecera(header,contadorL2){
 }
 
 function celdasVenue(mapa,venue){
-	// 0-6: las milongas de cada día y 8: las sin día ([{hora,nombre,url}]; antes un texto con | y #,
-	// y un nombre con # se partía); 7: la url de la sala
+
 	if (!mapa.has(venue)){ mapa.set(venue,[[],[],[],[],[],[],[],'',[]]); }
 	return mapa.get(venue);
 }
 
 function enlace(url){
-	// una url de verdad o nada ('-' no es un enlace)
+
 	url=String(url||'').trim();
 	return /^(https?:\/\/|www\.)/i.test(url) ? url : '';
 }
@@ -1222,8 +1211,8 @@ function enlace(url){
 function apuntaRegular(mapa,vistos,item){
 	if (item.tipo=='venue'){ celdasVenue(mapa,item.nombre)[7]=enlace(item.url); }
 	const esReg=item.fechas.split('.')[0]=='REG';
-	if (!esReg && (item.tipo!='milonga' && item.tipo!='practica' || String(item.fechas).startsWith('EVT'))){ return false; }   // (una milonga de un día, iti: no va a la sala)
-	const venue=[(item.varios.loc||[''])[0]].map(v => v=='?' ? '' : v)[0];   // (? = la sala por saber: sin sala)
+	if (!esReg && (item.tipo!='milonga' && item.tipo!='practica' || String(item.fechas).startsWith('EVT'))){ return false; }
+	const venue=[(item.varios.loc||[''])[0]].map(v => v=='?' ? '' : v)[0];
 	const clave=venue+'#'+(esReg ? item.fechas : '?')+'#'+item.nombre;
 	if (vistos.has(clave)){ return false; }
 	vistos.add(clave);
@@ -1339,7 +1328,7 @@ function fechaOComentario(item){
 	if (campo7=='' || campo7=='-'){return {fecha:'', coment:''}}
 	const prt=campo7.split('.');
 	if (prt[0]=='REG'){return {fecha:'<div class="itemLinea">'+esc(textoReg(campo7))+'</div>', coment:''}}
-	if (prt[0]=='EVT'){return {fecha:'<div class="itemLinea">'+prt[2]+'.'+prt[4]+(item.varios.ext ? ' (no verificado)' : '')+'</div>', coment:''}}   // (ext: extrapolado del año pasado)
+	if (prt[0]=='EVT'){return {fecha:'<div class="itemLinea">'+prt[2]+'.'+prt[4]+(item.varios.ext ? ' (no verificado)' : '')+'</div>', coment:''}}
 	const resto=sinUrls(campo7);
 	return {fecha:urlsDe([campo7]).map(iconoUrl).join(' '), coment:resto ? '<div class="itemLinea">'+esc(resto)+'</div>' : ''};
 }
@@ -1416,16 +1405,16 @@ function entradaAnual(i){
 	const mes=parseInt(p[1]);
 	const dia=p[3].split('-')[0];
 	const sinDia=(dia=='?');
-	// (su último día: lo que ya ha empezado y aún no ha terminado no ha pasado; 2026-11-03)
+
 	const e=leeEvt(o.fechas);
 	const fin=(y)=>new Date(e.fin.getFullYear()+(y-e.anyo),e.fin.getMonth(),e.fin.getDate(),23,59,59);
-	if (fin(year)<actual){return null}   // (ya pasado: no sale)
+	if (fin(year)<actual){return null}
 	o.ofecha=new Date(year,mes,sinDia ? 1 : dia);
 	o.colorMes=mes;
-	// móvil: el mes (2026OCT) va en su propia línea; en la del evento, solo el día
+
 	o.pmes=o.ofecha.getFullYear()+meses[o.ofecha.getMonth()];
 	o.pdia=(sinDia ? '??' : dia.toString().padStart(2, '0'));
-	// fuera del móvil: el primero del mes con 26.OCT.23; los demás, solo el día, alineado
+
 	o.pfecha=String(o.ofecha.getFullYear()).slice(2)+'.'+meses[o.ofecha.getMonth()]+'.'+o.pdia;
 	o.pfecha2='&nbsp;'.repeat(7)+o.pdia;
 	return o;
@@ -1442,14 +1431,14 @@ function sinFiltro(s){
 function textoAnual(item,primero){
 	let tipo=item.tipo.replace('event ','').trim();
 	if (tipo=='championship'){ tipo='champion'; }
-	// en el móvil el tipo en 3 letras (MAR, FES...) y sin el país: cabe en una línea
+
 	const movil=esMovil();
 	const ttipo=movil ? get3(item.tipo) : esc(tipo)+'&nbsp;'.repeat(Math.max(1,10-tipo.length));
 	const stipo=tipo=='' ? '' : '<span class="stipo3" style="color:#444;background-color:'+colorTipo.get(item.tipo)+
 		'">'+ttipo+'</span>';
 	const sfecha='<span class="fechaCompacta" style="background-color:'+COLOR_MES[item.colorMes]+'">'+
 		(movil ? '&nbsp;'+item.pdia : (primero ? item.pfecha : item.pfecha2))+'&nbsp;</span>';
-	// el nombre entero: lo recorta el CSS (li.anual .nombreAnual) solo si no cabe (entero, en el title)
+
 	const nombre=item.nombre;
 	const snombre='<span class="nombreAnual" title="'+esc(nombre)+'">'+(iconoFav(item.nombre,item.ciudad)||(favLista.length ? '&nbsp;'.repeat(3) : ''))+esc(nombre)+'</span>';
 	const sdonde='<span class="dondeAnual">&nbsp;('+esc(item.ciudad)+(movil ? '' : ','+esc(item.pais))+')</span>';
@@ -1500,9 +1489,6 @@ function renderAnnualCompact(s0,s1,s2,s3,s4){
 	return contadorL1;
 }
 
-// by reg day: las fechas regulares (REG) por día de la semana, desde hoy: una cabecera por día y
-// una línea compacta de 4 columnas por cada una: hora (1530-1900), frecuencia (weekly, daily, 1ª 3ª, last; si todas
-// son weekly, sin esta columna), nombre y venue
 const DIAS_REG=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const frecReg = r => r.frec=='D' ? 'daily' : r.frec=='W' ? 'weekly' : r.frec=='Q' ? 'every 2 weeks' : r.semanas.length ? r.semanas.map(s => s=='L' ? 'last' : s+'ª').join(' ') : 'monthly';
 
@@ -1516,7 +1502,7 @@ function renderRegDay(s0,s1,s2){
 		if (!sinFiltro(s0) && item.fila[CAMPO.area]!=s0){continue}
 		if (!sinFiltro(s1) && s1!=item.pais){continue}
 		if (!sinFiltro(s2) && s2!=item.ciudad){continue}
-		item.venue=[(item.varios.loc||['-'])[0]].map(v => v=='?' ? '-' : v)[0];   // (? = la sala por saber)
+		item.venue=[(item.varios.loc||['-'])[0]].map(v => v=='?' ? '-' : v)[0];
 		const clave=item.venue+'#'+item.fechas+'#'+item.nombre;
 		if (vistos.has(clave)){continue}
 		vistos.add(clave);
@@ -1558,7 +1544,7 @@ function render(s0,s1,s2,s3,s4,s5){
 		contadorL1=renderCountries(s0,s1,s2,s3,s4);
 	}
 	const sumario=document.getElementById('sumario');
-	// con logos, no textos: 📊 el total; 🎯 la densidad de los datos primarios (la de todo el join, no la del filtro; por tipo, en el title)
+
 	const d=densidadTango();
 	const dens=d ? ' <span class="fila" title="'+esc('density: '+Object.entries(d.tipos).map(([t,v])=>t+' '+v+' %').join(', '))+'">'+
 		'&#127919;&nbsp;'+d.densidad+'&nbsp;%</span>' : '';
@@ -1566,7 +1552,6 @@ function render(s0,s1,s2,s3,s4,s5){
 }
 
 window.onload=async()=>{ if (await descifra(t => document.body.textContent=t)) inicio(); };
-
 </script>
 </head>
 <body>
