@@ -3,8 +3,8 @@ var CAMPO = {
   "varios": 5,"roles": 6,"urlfb": 7,"idfoto": 8,"id": 9,"barrio": 10
 };
 
-const VARIOS=['lat','lon','dir','ngh','loc','lid','org','oid','ar1','ai1','ar2','ai2','www','vid','ins','tel','wec','kak','ema','prv','txt','fec','ext'];
-const LISTAS=['org','oid','www','vid','ins','tel','wec','kak','ema','prv','txt'];
+const VARIOS=['lat','lon','dir','ngh','loc','lid','org','oid','ar1','ai1','ar2','ai2','mae','mid','www','vid','ins','tel','wec','kak','ema','prv','txt','fec','ext'];
+const LISTAS=['org','oid','mae','mid','www','vid','ins','tel','wec','kak','ema','prv','txt'];
 
 const MESES_EVT=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'], SIEMPRE_LLAVES=['prv'], DE_OBJETO={fecha:'fec', ext:'ext'};
 function fechaDeJson(d){
